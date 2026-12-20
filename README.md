@@ -8,21 +8,45 @@
 
 ## 一次下劈，从生成到回收
 
-角色下劈时，剑还没落下就判定命中，手感会很奇怪。这里把攻击框 `AttackBox` 的**存在时间**和**生效时间**分开处理。
+一个攻击框可以已经存在，但还没有开始判定命中。下图跟踪单个 `AttackBox`。两个计时器都从构造阶段开始计时。
 
 ![攻击框刚创建时不检测碰撞，30 ms 后开启重叠检测，80 ms 后请求销毁](docs/attack-window.svg)
 
-图中是[两个计时器的配置值](SilkSong/Source/Project/AttackBox.cpp#L14-L27)。引擎在更新时检查计时器，实际回调取决于帧时序。
+[构造函数](SilkSong/Source/Project/AttackBox.cpp#L14-L27)配置了两个时间点。引擎在更新时检查计时器，实际回调可能比图中的时间更晚。
 
 | 步骤 | 引擎与玩法如何配合 |
 | --- | --- |
-| 生成 | [玩家动画事件](SilkSong/Source/Project/Player.cpp#L181-L187)创建攻击框，挂到角色身上，再设置下劈方向。 |
+| 生成 | [攻击输入](SilkSong/Source/Project/Player.cpp#L475-L514)和[下劈动画通知](SilkSong/Source/Project/Player.cpp#L181-L187)各有一个创建入口。这里跟踪动画通知生成的攻击框。 |
 | 检测 | [碰撞组件](SilkSong/Source/Engine/Components/Collider.cpp#L147-L176)检查双方的碰撞层、已有重叠记录和几何相交。新重叠才触发开始事件。 |
 | 命中 | [攻击框](SilkSong/Source/Project/AttackBox.cpp#L46-L67)收到事件。下劈命中存活的敌人时，角色反弹，再通过 [GameModeHelper](SilkSong/Source/Project/GameModeHelper.cpp#L15-L21) 请求结算。 |
 | 结算 | [DamageSystem](SilkSong/Source/Project/DamageSystem.cpp#L9-L16)先调用[敌人的受击逻辑](SilkSong/Source/Project/Enemy.cpp#L93-L121)，再依次通知受击方和攻击方。 |
 | 回收 | [Actor::Destroy](SilkSong/Source/Engine/Objects/Actor.cpp#L83-L119)把对象和子对象放进待删除集合。[World](SilkSong/Source/Engine/Core/World.cpp#L83-L91)统一调用 `EndPlay`、移出集合并释放对象。 |
 
 **为什么延迟销毁？** 在更新对象的途中直接删除它，可能让正在遍历的容器失效。把请求和回收分开，就能明确对象在哪一步离开世界。这个例子还有个细节，常规帧的[计时器回调](SilkSong/Source/Engine/Core/World.cpp#L128-L141)排在回收之后，所以 80 ms 表示发出请求的时机。
+
+## 同一次下劈，会扣两次血吗？
+
+沿着代码找，能找到两处 `CreateObject<AttackBox>()`。要回答这个问题，需要把**攻击框实例数、重叠事件数、实际扣血次数**分开看。
+
+1. **创建。** [输入回调](SilkSong/Source/Project/Player.cpp#L475-L514)在判断攻击方向前就创建了一个框。向下攻击分支把它设为 `None`，但构造时注册的开启计时器还在。[动画索引 1 的通知](SilkSong/Source/Project/PlayerAnimator.cpp#L327-L328)执行时，[另一个回调](SilkSong/Source/Project/Player.cpp#L181-L187)还会创建一个框。
+2. **重叠。** [Collider::Insert](SilkSong/Source/Engine/Components/Collider.cpp#L147-L176)记录的是一对碰撞组件。持续重叠不会反复触发这对组件的开始事件，另一个攻击框却有自己的记录。
+3. **伤害。** [Enemy::TakeDamage](SilkSong/Source/Project/Enemy.cpp#L93-L115) 在 `hurtTimer > 0` 时提前返回。有效受击会把计时器设为 0.1 秒。即使有两次重叠，也不能直接推导出两次扣血。
+
+还有一个容易忽略的先后关系。[下劈反弹](SilkSong/Source/Project/AttackBox.cpp#L46-L65)发生在请求伤害之前。因此，看到角色弹起，只能说明走到了反弹分支。
+
+<details>
+<summary>如何用断点核对一次攻击</summary>
+
+| 观察位置 | 记录什么 |
+| --- | --- |
+| [AttackBox 构造函数](SilkSong/Source/Project/AttackBox.cpp#L14-L27) | 记录实例地址和调用栈，区分输入与动画通知。 |
+| [OnOverlap](SilkSong/Source/Project/AttackBox.cpp#L46-L65) | 对照攻击框地址和目标地址，确认两次事件是否属于同一个敌人。 |
+| [Enemy::TakeDamage](SilkSong/Source/Project/Enemy.cpp#L93-L102) | 检查 `hurtTimer`、`realValue` 及生命值前后差，区分提前返回和实际扣血。 |
+| [World::Update](SilkSong/Source/Engine/Core/World.cpp#L83-L91) | 对照待回收对象的地址，确认每个攻击框何时被移除。 |
+
+这里给出的是源码分析和验证方法。计时器使用[单调时钟](SilkSong/Source/Engine/Tools/Timer.cpp#L20-L37)，长时间停在断点上会改变时序。核对毫秒级行为时可以用不暂停执行的跟踪点。
+
+</details>
 
 ## 引擎结构
 
