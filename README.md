@@ -1,8 +1,10 @@
-# SilkSong1.0 · 小型 2D 游戏引擎
+# SilkSong1.0 · 2D 引擎与横版动作游戏
 
-**本科毕业设计**　/　C++17　/　EasyX　/　Windows
+**本科毕业设计**　·　C++17　·　EasyX　·　Windows
 
-我用 C++ 写了一个小型 2D 引擎，并用横版动作游戏检验它。引擎管理场景、组件、碰撞和计时器。游戏层决定一次攻击从哪一帧开始、打中谁，以及角色该不该反弹。
+本科毕设期间，我参考 [BitingStorm/SilkSong](https://github.com/BitingStorm/SilkSong) 学习了小型 2D 引擎的实现，并在此基础上做了修改。这里以一次下劈为例，梳理动画通知、碰撞判定、伤害结算和对象回收如何配合。
+
+**公开版本说明**　[本仓库的源码快照](https://github.com/zbioii/SilkSong1.0/tree/e7eb237b9b8330dcba69051c74353ef5c8c169ea/SilkSong/Source)与[参考项目的这一版](https://github.com/BitingStorm/SilkSong/tree/c4cf9edf7e01136ced79024d07aa244490013b41/SilkSong/Source)内容一致。当前公开快照没有体现毕设中的个人改动，下面的图解和分析以这份公开代码为准。
 
 [引擎源码](SilkSong/Source/Engine)　·　[玩法源码](SilkSong/Source/Project)　·　[Visual Studio 工程](SilkSong.sln)　·　[回到主页](https://github.com/zbioii)
 
@@ -77,8 +79,8 @@
 
 </details>
 
-## 演示与资料
+## 参考项目与画面来源
 
-[画面一](https://codebus.cn/f/a/0/0/734/QQ20250130-105746.png)　·　[画面二](https://codebus.cn/f/a/0/0/734/QQ20250130-105855.png)　·　[画面三](https://codebus.cn/f/a/0/0/734/QQ20250130-105947.png)　·　[早期接口说明与示例](https://github.com/zbioii/SilkSong1.0/blob/e7eb237b9b8330dcba69051c74353ef5c8c169ea/README.md)
+[Arty 的项目介绍](https://codebus.cn/arty/silksong-2)　·　[原项目画面一](https://codebus.cn/f/a/0/0/734/QQ20250130-105746.png)　·　[原项目画面二](https://codebus.cn/f/a/0/0/734/QQ20250130-105855.png)　·　[原项目画面三](https://codebus.cn/f/a/0/0/734/QQ20250130-105947.png)　·　[早期接口说明与示例](https://github.com/zbioii/SilkSong1.0/blob/e7eb237b9b8330dcba69051c74353ef5c8c169ea/README.md)
 
 游戏示例参考《空洞骑士》和《丝之歌》。美术与音频包含原作及社区素材，部分来自 [The Spriters Resource](https://www.spriters-resource.com/search/?q=Hollow+Knight) 和相关 Wiki，仅用于学习演示。素材权利归各自权利人所有。
