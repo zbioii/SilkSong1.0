@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="280" viewBox="0 0 1060 280" role="img" aria-labelledby="title desc">
+  <title id="title">AttackBox · timer settings</title>
+  <desc id="desc">At creation collision is disabled. A 30 ms timer enables trigger overlap. An 80 ms timer requests destruction. The World removes the actor later.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.2"><stop stop-color="#0b182c"/><stop offset="1" stop-color="#113949"/></linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#709ab6" stroke-opacity=".16" fill="none"/></pattern>
+    <pattern id="hit" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M3 0V8" stroke="#fdd888" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="1060" height="280" rx="14" fill="url(#bg)"/>
+  <rect width="1060" height="280" rx="14" fill="url(#grid)"/>
+  <path d="M57 62H1003" stroke="#5d8898" stroke-width="2"/>
+  <g font-family="Consolas, 'Courier New', monospace">
+    <g transform="translate(60 0)">
+      <text x="0" y="41" font-weight="bold" font-size="25" fill="#86eddb">0 ms</text>
+      <circle cx="4" cy="62" r="6" fill="#86eddb"/>
+      <path d="M4 86V208H245" stroke="#7899a9" fill="none" stroke-width="1.5"/>
+      <rect x="34" y="101" width="38" height="79" rx="19" fill="#174c61" stroke="#83e9e0" stroke-width="3"/>
+      <path d="M45 121H60M53 113V129" stroke="#83e9e0" stroke-width="2"/>
+      <rect x="155" y="138" width="64" height="69" rx="8" fill="#644735" stroke="#ffca78" stroke-width="3"/>
+      <rect x="78" y="117" width="102" height="72" stroke="#8cabbf" stroke-width="2.5" stroke-dasharray="7 5" fill="none" opacity=".8"/>
+      
+      <text x="4" y="249" fill="#f3f8ff" font-weight="bold" font-size="24">Create</text>
+      <text x="245" text-anchor="end" y="249" fill="#a2bccf" font-size="22">None</text>
+    </g>
+    <g transform="translate(403 0)">
+      <text x="0" y="41" font-weight="bold" font-size="25" fill="#86eddb">30 ms</text>
+      <circle cx="4" cy="62" r="6" fill="#86eddb"/>
+      <path d="M4 86V208H245" stroke="#7899a9" fill="none" stroke-width="1.5"/>
+      <rect x="34" y="101" width="38" height="79" rx="19" fill="#174c61" stroke="#83e9e0" stroke-width="3"/>
+      <path d="M45 121H60M53 113V129" stroke="#83e9e0" stroke-width="2"/>
+      <rect x="155" y="138" width="64" height="69" rx="8" fill="#644735" stroke="#ffca78" stroke-width="3"/>
+      <rect x="78" y="117" width="102" height="72" stroke="#6bffdf" stroke-width="2.5" fill="#00edc0" fill-opacity="0.25"/>
+      <path d="M155 146Q155 138 163 138H180V189H155Z" fill="url(#hit)"/>
+      <text x="4" y="249" fill="#f3f8ff" font-weight="bold" font-size="24">Enable</text>
+      <text x="245" text-anchor="end" y="249" fill="#a2bccf" font-size="22">Trigger</text>
+    </g>
+    <g transform="translate(746 0)">
+      <text x="0" y="41" font-weight="bold" font-size="25" fill="#86eddb">80 ms</text>
+      <circle cx="4" cy="62" r="6" fill="#86eddb"/>
+      <path d="M4 86V208H245" stroke="#7899a9" fill="none" stroke-width="1.5"/>
+      <rect x="34" y="101" width="38" height="79" rx="19" fill="#174c61" stroke="#83e9e0" stroke-width="3"/>
+      <path d="M45 121H60M53 113V129" stroke="#83e9e0" stroke-width="2"/>
+      <rect x="155" y="138" width="64" height="69" rx="8" fill="#644735" stroke="#ffca78" stroke-width="3"/>
+      <rect x="78" y="117" width="102" height="72" stroke="#8cabbf" stroke-width="2.5" stroke-dasharray="7 5" fill="none" opacity=".8"/>
+      <path d="M113 138L143 168M143 138L113 168" stroke="#d7e3ed" stroke-width="3"/>
+      <text x="4" y="249" fill="#f3f8ff" font-weight="bold" font-size="24">Destroy</text>
+      <text x="245" text-anchor="end" y="249" fill="#a2bccf" font-size="22">Queued</text>
+    </g>
+  </g>
+</svg>
